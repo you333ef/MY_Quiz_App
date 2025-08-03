@@ -8,7 +8,7 @@ import 'primereact/resources/primereact.min.css';                  // core css
 import 'primeicons/primeicons.css';                                // icons
 import 'primeflex/primeflex.css';                                  // flex utilities
 
-export default function HeadlessDemo({HeadetTitlw ,SecondMessage,funSAVE,CODESH_OW}:any) {
+export default function Confirmation({HeadetTitlw ,SecondMessage,funSAVE,CODESH_OW}:any) {
     const toast = useRef(null);
 
     const accept = () => {
@@ -86,9 +86,7 @@ export default function HeadlessDemo({HeadetTitlw ,SecondMessage,funSAVE,CODESH_
                     </div>
                 )}
             />
-            <div style={{ backgroundColor: '#fff', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center' }}>
-                <Button onClick={confirm1} icon="pi pi-check" label="Confirm"></Button>
-            </div>
+          
         </>
     )
     

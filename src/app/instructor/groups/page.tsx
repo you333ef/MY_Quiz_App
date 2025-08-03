@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Taple_SHared from '../../shared/Taple_SHared';
 import {
  
@@ -9,6 +9,7 @@ import { axiosInstance } from '@/services/api';
 import { GroupService } from '@/services/group.service';
 import { useAppSelector } from '@/store/hooks';
 import axios from 'axios';
+import Confirmation from '@/app/shared/Confirmation';
 
 
 const Groups = () => {
@@ -46,8 +47,29 @@ const Groups = () => {
   const handleEdit = (item: any) => {
     console.log("Edit:", item);
   };
-  const handleFavorite = (item: any) => {
-    console.log("Favorite:", item);
+  let [State_Confirmation, setStateConfirmation] = useState(false);
+  let [itemConfirmation, setItemConfirmation] = useState<any>(null);
+  const handleConfirmation = (item: any) => {
+    setStateConfirmation(true);
+    setItemConfirmation(item);
+  };
+  const handleDELETE = () => {
+    try {
+      let res=axios.delete(`https://upskilling-egypt.com:3005/api/group/${item._id}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("tokenn")}`,
+        },
+      });
+      
+     
+   
+
+      
+    } catch (error) {
+      console.log("Error deleting group:", error);
+     
+      
+    }
   };
   let [stateExams, setStateExams] = React.useState<any[]>([]);
   let T_Head=['name','max_students','status','_id','instructor','students'];
@@ -96,10 +118,26 @@ useEffect(() => {
             rows={stateExams ? stateExams : dummyRows}
             funView={handleView}
             funEdit={handleEdit}
-            funDelete={handleFavorite}
+            funDelete={handleConfirmation}
            T_Head={T_Head}
           />
+          {State_Confirmation &&(
+            <Confirmation
+              HeadetTitlw="Are you sure you want to delete this group?"
+              SecondMessage="This action cannot be undone."
+              funSAVE={() => {
+               handleDELETE()
+           
+                  
+              }}
+             
+            />
+            
+          )}
+    
+
         </div>
+        
       </div>
     </div>
   );
